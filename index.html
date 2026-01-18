@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Priyanshu Parashar - Software Engineer | Portfolio API</title>
+    <meta name="title" content="Priyanshu Parashar - Software Engineer | Portfolio API">
+    <meta name="description" content="Software Engineer specializing in backend systems and applied AI. Experience building scalable fintech and AI-driven platforms, ML pipelines, RAG systems, and high-traffic APIs serving 8M+ users.">
+    <meta name="keywords" content="Priyanshu Parashar, Software Engineer, Backend Developer, Python Developer, AI Engineer, Django, FastAPI, React, Machine Learning, RAG Systems, Fintech, Portfolio">
+    <meta name="author" content="Priyanshu Parashar">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://priyanshuparashar.github.io/">
+    <meta property="og:title" content="Priyanshu Parashar - Software Engineer | Portfolio API">
+    <meta property="og:description" content="Software Engineer specializing in backend systems and applied AI. Experience building scalable fintech and AI-driven platforms, ML pipelines, RAG systems, and high-traffic APIs serving 8M+ users.">
+    <meta property="og:image" content="https://priyanshuparashar.github.io/og-image.jpg">
+    <meta property="og:site_name" content="Priyanshu Parashar Portfolio">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://priyanshuparashar.github.io/">
+    <meta property="twitter:title" content="Priyanshu Parashar - Software Engineer | Portfolio API">
+    <meta property="twitter:description" content="Software Engineer specializing in backend systems and applied AI. Experience building scalable fintech and AI-driven platforms, ML pipelines, RAG systems, and high-traffic APIs serving 8M+ users.">
+    <meta property="twitter:image" content="https://priyanshuparashar.github.io/og-image.jpg">
+    <meta property="twitter:creator" content="@priyanshuparashar">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://priyanshuparashar.github.io/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Priyanshu Parashar",
+      "jobTitle": "Software Engineer",
+      "url": "https://priyanshuparashar.github.io/",
+      "sameAs": [
+        "https://www.linkedin.com/in/priyanshu-parashar/",
+        "https://github.com/priyanshuparashar",
+        "https://medium.com/@priyanshuparashar"
+      ],
+      "email": "priyanshuparashar223@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru",
+        "addressCountry": "IN"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Shri Vaishnav Vidyapeeth Vishwavidyalaya"
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Trendlyne"
+      },
+      "knowsAbout": ["Python", "Django", "FastAPI", "React", "Machine Learning", "AI", "Backend Development", "Fintech"]
+    }
+    </script>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .postman-header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .postman-logo {
+            color: #ff6c37;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .portfolio-title {
+            margin-left: 30px;
+            color: #6b6b6b;
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: auto;
+            margin-right: 20px;
+        }
+
+        .social-links a {
+            color: #6b6b6b;
+            font-size: 18px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #ff6c37;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #6b6b6b;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .main-container {
+            display: flex;
+            height: calc(100vh - 50px);
+            position: relative;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #fff;
+            border-right: 1px solid #e0e0e0;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .endpoint-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+            font-size: 13px;
+        }
+
+        .endpoint-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .endpoint-item.active {
+            background-color: #fff5f2;
+            border-left-color: #ff6c37;
+        }
+
+        .method-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .method-get {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            min-width: 0;
+        }
+
+        .request-bar {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #fff;
+        }
+
+        .request-input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .request-method {
+            padding: 8px 15px;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            font-weight: 600;
+            border-radius: 4px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .request-url {
+            flex: 1;
+            min-width: 200px;
+            padding: 8px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .send-btn {
+            padding: 8px 25px;
+            background-color: #ff6c37;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .send-btn:hover {
+            background-color: #e55a2b;
+        }
+
+        .response-tabs {
+            display: flex;
+            padding: 0 20px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #fafafa;
+            overflow-x: auto;
+        }
+
+        .response-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            font-size: 13px;
+            color: #6b6b6b;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .response-tab.active {
+            color: #ff6c37;
+            border-bottom-color: #ff6c37;
+        }
+
+        .response-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #fafafa;
+        }
+
+        .json-viewer {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            padding-top: 50px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #3c3c3c;
+            border: none;
+            color: #d4d4d4;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            z-index: 1;
+        }
+
+        .copy-btn:hover {
+            background: #4c4c4c;
+        }
+
+        .status-bar {
+            padding: 8px 20px;
+            background: #fff;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #6b6b6b;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .status-success {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .json-key { color: #9cdcfe; }
+        .json-string { color: #ce9178; }
+        .json-number { color: #b5cea8; }
+        .json-boolean { color: #569cd6; }
+        .json-null { color: #569cd6; }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .postman-header {
+                padding: 10px 15px;
+            }
+
+            .portfolio-title {
+                margin-left: 10px;
+                font-size: 12px;
+            }
+
+            .social-links {
+                margin-right: 10px;
+                gap: 12px;
+            }
+
+            .social-links a {
+                font-size: 16px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .main-container {
+                height: calc(100vh - 60px);
+            }
+
+            .sidebar {
+                position: absolute;
+                left: 0;
+                top: 0;
+                height: 100%;
+                z-index: 1000;
+                transform: translateX(-100%);
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.5);
+                z-index: 999;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+            }
+
+            .request-bar {
+                padding: 15px;
+            }
+
+            .request-input-group {
+                gap: 8px;
+            }
+
+            .request-url {
+                min-width: 150px;
+                font-size: 12px;
+            }
+
+            .request-method,
+            .send-btn {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .response-tabs {
+                padding: 0 15px;
+            }
+
+            .response-tab {
+                padding: 10px 15px;
+                font-size: 12px;
+            }
+
+            .response-body {
+                padding: 15px;
+            }
+
+            .json-viewer {
+                padding: 15px;
+                padding-top: 45px;
+                font-size: 11px;
+            }
+
+            .status-bar {
+                padding: 8px 15px;
+                font-size: 11px;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .postman-logo {
+                font-size: 18px;
+            }
+
+            .portfolio-title {
+                display: none;
+            }
+
+            .social-links {
+                gap: 10px;
+                margin-right: 8px;
+            }
+
+            .social-links a {
+                font-size: 14px;
+            }
+
+            .request-input-group {
+                width: 100%;
+            }
+
+            .request-url {
+                width: 100%;
+                flex: 1 1 100%;
+            }
+
+            .send-btn {
+                flex: 1;
+            }
+
+            .json-viewer {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="postman-header">
+        <div class="postman-logo">Priyanshu</div>
+        <div class="portfolio-title">Portfolio API v1.0</div>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/priyanshu-parashar/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/priyanshuparashar" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://medium.com/@priyanshuparashar" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium">
+                <i class="fab fa-medium"></i>
+            </a>
+        </div>
+        <button class="menu-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-folder"></i> Portfolio Endpoints
+            </div>
+            <div id="endpoints-list"></div>
+        </div>
+
+        <div class="content-area">
+            <div class="request-bar">
+                <div class="request-input-group">
+                    <div class="request-method">GET</div>
+                    <input type="text" class="request-url" id="api-url" readonly value="/api/v1/profile">
+                    <button class="send-btn" onclick="sendRequest()">
+                        <i class="fas fa-paper-plane"></i> Send
+                    </button>
+                </div>
+            </div>
+
+            <div class="response-tabs">
+                <div class="response-tab active">Body</div>
+                <div class="response-tab">Headers</div>
+            </div>
+
+            <div class="response-body">
+                <div class="json-viewer" id="json-response">
+                    <button class="copy-btn" onclick="copyJSON()">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                    <pre id="json-content"></pre>
+                </div>
+            </div>
+
+            <div class="status-bar">
+                <span>Status: <span class="status-success">200 OK</span></span>
+                <span>Time: 45ms</span>
+                <span>Size: <span id="response-size">0 KB</span></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const portfolioData = {
+            profile: {
+                name: "Priyanshu Parashar",
+                location: "Bengaluru, India",
+                email: "priyanshuparashar223@gmail.com",
+                phone: "+91 83194 00650",
+                github: "https://github.com/priyanshuparashar",
+                linkedin: "https://www.linkedin.com/in/priyanshu-parashar/",
+                medium: "https://medium.com/@priyanshuparashar",
+                Bio: "Just keep debugging!",
+                role: "Software Engineer",
+                summary: "Software Engineer specializing in backend systems and applied AI. Experienced in building scalable fintech and AI-driven platforms, with expertise in production-grade ML pipelines, Retrieval-Augmented Generation (RAG) systems, and high-traffic APIs serving 8M+ users.",
+                about: "I'm a Software Engineer building scalable backend systems and AI-powered products that solve real business problems. Over the last 3+ years, I've designed and shipped high-performance platforms in fintech and analytics, empowering systems that serve 8M+ users and handle 900M+ API requests every month with 99% uptime."
+            },
+            skills: {
+                languages: ["Python", "C/C++", "SQL", "JavaScript", "HTML/CSS"],
+                frameworks: ["Django", "FastAPI", "Reactjs"],
+                libraries: ["pandas", "NumPy", "Beautiful Soup"],
+                other: ["Microservices", "Caching", "AWS"]
+            },
+            experience: [
+                {
+                    company: "Trendlyne",
+                    position: "Software Engineer",
+                    duration: "May 2024 - Present",
+                    location: "Bengaluru, India",
+                    achievements: [
+                        "Developed and maintained RESTful APIs serving 8M+ users for stock market analysis platform with 99% uptime",
+                        "Built broker integrations for real-time stock trading and price fetching from multiple financial exchanges, handling 100K+ API calls daily",
+                        "Integrated AI models (Google Gemini and OpenAI) for intelligent portfolio analysis and investment recommendations",
+                        "Created data extraction and update scripts with automated cron jobs for processing financial data",
+                        "Optimized database queries and implemented caching strategies resulting in 60% reduction in query response time",
+                        "Developed custom document parsing pipeline leveraging IBM Docling to extract and convert PDFs into Markdown for RAG workflows"
+                    ]
+                },
+                {
+                    company: "Ideata Analytics",
+                    position: "Software Engineer",
+                    duration: "Jan 2023 - May 2024",
+                    location: "Indore, India",
+                    achievements: [
+                        "Developed and maintained scalable RESTful APIs using Python",
+                        "Built reusable UI components using React.js",
+                        "Designed and delivered a high-traffic application for a government exhibition, managing over 200,000 users",
+                        "Reduced data retrieval times by 40% through real-time extraction techniques and database optimization",
+                        "Mentored interns on development best practices and code reviews"
+                    ]
+                }
+            ],
+            projects: [
+                {
+                    name: "Smart Gym",
+                    technologies: ["Python", "Django", "MediaPipe", "OpenCV", "Matplotlib", "Pandas"],
+                    year: "2022",
+                    description: "AI-powered, machine learning-based Smart Gym with precise muscle movement monitoring, reducing injury risk by 60%. Implemented interactive graphical dashboard for tracking workout progress."
+                },
+                {
+                    name: "E-Commerce Web Application",
+                    technologies: ["Reactjs", "Django Rest Framework", "JWT", "SQL", "Python"],
+                    year: "2021",
+                    description: "Led e-commerce application development for FMCG company with advanced inventory management. Automated order reporting and receipt generation, integrated administrative panel with analysis dashboards."
+                }
+            ],
+            education: {
+                institution: "Shri Vaishnav Vidyapeeth Vishwavidyalaya",
+                degree: "Bachelor of Technology in Computer Science Engineering",
+                duration: "June 2019 - June 2023",
+                location: "Indore, India",
+                gpa: "8/10",
+                coursework: ["Data Structures & Algorithms", "Database Systems", "Operating Systems", "Computer Networks", "Software Engineering"]
+            }
+        };
+
+        const endpoints = [
+            { path: '/api/v1/profile', name: 'Profile', data: portfolioData.profile },
+            { path: '/api/v1/skills', name: 'Skills', data: portfolioData.skills },
+            { path: '/api/v1/experience', name: 'Experience', data: portfolioData.experience },
+            { path: '/api/v1/projects', name: 'Projects', data: portfolioData.projects },
+            { path: '/api/v1/education', name: 'Education', data: portfolioData.education }
+        ];
+
+        let currentEndpoint = endpoints[0];
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function syntaxHighlight(json) {
+            json = JSON.stringify(json, null, 2);
+            json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+                let cls = 'json-number';
+                if (/^"/.test(match)) {
+                    if (/:$/.test(match)) {
+                        cls = 'json-key';
+                    } else {
+                        cls = 'json-string';
+                    }
+                } else if (/true|false/.test(match)) {
+                    cls = 'json-boolean';
+                } else if (/null/.test(match)) {
+                    cls = 'json-null';
+                }
+                return '<span class="' + cls + '">' + match + '</span>';
+            });
+        }
+
+        function renderEndpoints() {
+            const list = document.getElementById('endpoints-list');
+            list.innerHTML = endpoints.map((endpoint, index) => `
+                <div class="endpoint-item ${index === 0 ? 'active' : ''}" onclick="selectEndpoint(${index})">
+                    <span class="method-badge method-get">GET</span>
+                    ${endpoint.name}
+                </div>
+            `).join('');
+        }
+
+        function selectEndpoint(index) {
+            currentEndpoint = endpoints[index];
+            document.getElementById('api-url').value = currentEndpoint.path;
+            
+            const items = document.querySelectorAll('.endpoint-item');
+            items.forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            
+            sendRequest();
+            
+            // Close sidebar on mobile after selection
+            if (window.innerWidth <= 768) {
+                toggleSidebar();
+            }
+        }
+
+        function sendRequest() {
+            const jsonContent = syntaxHighlight(currentEndpoint.data);
+            document.getElementById('json-content').innerHTML = jsonContent;
+            
+            const size = (JSON.stringify(currentEndpoint.data).length / 1024).toFixed(2);
+            document.getElementById('response-size').textContent = size + ' KB';
+        }
+
+        function copyJSON() {
+            const text = JSON.stringify(currentEndpoint.data, null, 2);
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                }, 2000);
+            });
+        }
+
+        renderEndpoints();
+        sendRequest();
+    </script>
+</body>
+</html>
